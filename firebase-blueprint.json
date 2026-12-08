@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "BrandingConfig": {
+      "title": "BrandingConfig",
+      "description": "Centralized system branding configuration controlled exclusively by the administrator.",
+      "type": "object",
+      "properties": {
+        "systemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "secondaryColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "backgroundColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "footerText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "faviconUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["systemName", "tagline", "primaryColor", "secondaryColor", "backgroundColor", "updatedAt"]
+    },
+    "HomepageConfig": {
+      "title": "HomepageConfig",
+      "description": "Homepage hero image carousel and call-to-action configuration.",
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "ctaText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ctaDestination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "heroImages": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["headline", "subtitle", "ctaText", "ctaDestination", "heroImages", "updatedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Real estate listing across Somalia (houses, villas, apartments, land, commercial).",
+      "type": "object",
+      "properties": {
+        "propertyCode": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Houses", "Apartments", "Villas", "Land", "Offices", "Commercial Buildings", "Shops", "Warehouses"],
+          "maxLength": 40
+        },
+        "listingType": {
+          "type": "string",
+          "enum": ["Sale", "Rent"],
+          "maxLength": 16
+        },
+        "price": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "SOS"],
+          "maxLength": 8
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sizeSqm": {
+          "type": "number"
+        },
+        "bedrooms": {
+          "type": "number"
+        },
+        "bathrooms": {
+          "type": "number"
+        },
+        "facilities": {
+          "type": "array"
+        },
+        "images": {
+          "type": "array"
+        },
+        "listedByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Rented", "Sold", "Pending Approval", "Rejected"],
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["propertyCode", "title", "description", "category", "listingType", "price", "currency", "city", "district", "listedByUid", "status", "createdAt", "updatedAt"]
+    },
+    "InquiryItem": {
+      "title": "InquiryItem",
+      "description": "Customer property inquiry record.",
+      "type": "object",
+      "properties": {
+        "propertyId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "senderEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "senderPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Closed"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["propertyId", "userId", "senderName", "message", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile document isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "AGENT"],
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"],
+          "maxLength": 16
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "role", "status", "updatedAt"]
+    },
+    "SavedFavorite": {
+      "title": "SavedFavorite",
+      "description": "Saved property bookmark in a user's private favorites subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "propertyId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "propertyId", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Single-admin privilege marker document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "assignedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "assignedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/branding": {
+      "schema": {
+        "$ref": "#/entities/BrandingConfig"
+      },
+      "description": "Publicly readable branding configuration editable only by the single admin."
+    },
+    "/settings/homepage": {
+      "schema": {
+        "$ref": "#/entities/HomepageConfig"
+      },
+      "description": "Publicly readable homepage hero images and copy editable only by the single admin."
+    },
+    "/properties/{propertyId}": {
+      "schema": {
+        "$ref": "#/entities/PropertyListing"
+      },
+      "description": "Real estate listings. Available listings are readable publicly; private/pending listings and mutations require owner or admin authorization."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/InquiryItem"
+      },
+      "description": "Property inquiries readable only by the inquiry owner or admin."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user account metadata isolated to owner or admin."
+    },
+    "/users/{userId}/favorites/{propertyId}": {
+      "schema": {
+        "$ref": "#/entities/SavedFavorite"
+      },
+      "description": "User's saved property favorites."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminMarker"
+      },
+      "description": "Administrator role verification document."
+    }
+  }
+}

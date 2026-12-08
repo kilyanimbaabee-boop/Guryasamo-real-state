@@ -1,0 +1,8 @@
+{
+  "name": "GURYASAMO",
+  "description": "Complete Real Estate Management System for Somalia — Buy, sell, and rent homes, villas, apartments, commercial buildings, and land.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
