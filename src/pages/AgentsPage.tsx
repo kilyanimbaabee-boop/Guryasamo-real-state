@@ -1,6 +1,8 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useBranding } from '../context/BrandingContext.tsx';
+import { apiRequest } from '../lib/apiClient.ts';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import type { Agent } from '../types.ts';
 
 export function AgentsPage() {
@@ -9,7 +11,7 @@ export function AgentsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/catalog/meta')
+    apiRequest('/api/catalog/meta')
       .then((r) => (r.ok ? r.json() : { agents: [] }))
       .then((d: { agents: Agent[] }) => setAgents(d.agents || []))
       .finally(() => setLoading(false));
@@ -38,7 +40,7 @@ export function AgentsPage() {
                 <div className="flex items-center gap-4">
                   {agent.photoUrl ? (
                     <img
-                      src={agent.photoUrl}
+                      src={resolveAssetUrl(agent.photoUrl)}
                       alt={agent.fullName}
                       referrerPolicy="no-referrer"
                       className="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0"

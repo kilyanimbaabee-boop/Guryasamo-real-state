@@ -2,6 +2,7 @@ import { Bookmark, Building2 } from 'lucide-react';
 import { useState } from 'react';
 import { useBranding } from '../context/BrandingContext.tsx';
 import { t } from '../i18n.ts';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import { navigateTo } from '../lib/router.ts';
 import type { Property } from '../types.ts';
 
@@ -15,7 +16,7 @@ export function PropertyCard({ property, saved = false, onToggleSave }: Property
   const { branding, language } = useBranding();
   const [imgError, setImgError] = useState(false);
 
-  const coverImage = property.images[0] || '';
+  const coverImage = resolveAssetUrl(property.images[0]);
   const formattedPrice = new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: property.currency === 'SOS' ? 'SOS' : 'USD',

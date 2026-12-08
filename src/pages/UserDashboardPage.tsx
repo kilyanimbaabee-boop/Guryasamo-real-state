@@ -6,6 +6,8 @@ import { EMPTY_FILTERS, PropertySearchBar, type PropertyFilters } from '../compo
 import { UserSidebar, type UserSection } from '../components/UserSidebar.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useBranding } from '../context/BrandingContext.tsx';
+import { apiRequest } from '../lib/apiClient.ts';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import { navigateTo } from '../lib/router.ts';
 import type { CategoryItem, Inquiry, LocationItem, Property } from '../types.ts';
 
@@ -51,11 +53,11 @@ export function UserDashboardPage() {
 
   const loadData = useCallback(async () => {
     const [pRes, sRes, mRes, iRes, metaRes] = await Promise.all([
-      fetch('/api/properties'),
+      apiRequest('/api/properties'),
       apiFetch('/api/saved-properties'),
       apiFetch('/api/properties?mine=true'),
       apiFetch('/api/inquiries/mine'),
-      fetch('/api/catalog/meta'),
+      apiRequest('/api/catalog/meta'),
     ]);
     if (pRes.ok) {
       const d = (await pRes.json()) as { properties: Property[] };
@@ -109,7 +111,7 @@ export function UserDashboardPage() {
     if (activeFilters.bathrooms) params.set('bathrooms', activeFilters.bathrooms);
     if (activeFilters.minSize) params.set('minSize', activeFilters.minSize);
 
-    const res = await fetch(`/api/properties?${params.toString()}`);
+    const res = await apiRequest(`/api/properties?${params.toString()}`);
     if (res.ok) {
       const d = (await res.json()) as { properties: Property[] };
       setProperties(d.properties);
@@ -463,7 +465,7 @@ export function UserDashboardPage() {
                     <div className="flex flex-wrap gap-2">
                       {propImages.map((img, i) => (
                         <div key={`${img}-${i}`} className="relative">
-                          <img src={img} alt="" className="w-20 h-16 object-cover rounded border border-slate-200" />
+                          <img src={resolveAssetUrl(img)} alt="" className="w-20 h-16 object-cover rounded border border-slate-200" />
                           <button
                             type="button"
                             onClick={() => setPropImages((prev) => prev.filter((_, idx) => idx !== i))}

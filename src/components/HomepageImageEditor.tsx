@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Check, Star, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useBranding } from '../context/BrandingContext.tsx';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import type { HomepageConfig } from '../types.ts';
 import { ImageUploader } from './ImageUploader.tsx';
 
@@ -176,7 +177,7 @@ export function HomepageImageEditor() {
                   className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 border border-slate-200 rounded-lg bg-slate-50/50"
                 >
                   <img
-                    src={slide.url}
+                    src={resolveAssetUrl(slide.url)}
                     alt={slide.caption || `Hero slide ${idx + 1}`}
                     referrerPolicy="no-referrer"
                     className="w-full sm:w-36 aspect-[16/9] object-cover rounded border border-slate-200 bg-slate-100 shrink-0"

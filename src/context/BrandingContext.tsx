@@ -1,4 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiRequest } from '../lib/apiClient.ts';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import type { BrandingConfig, GeneralConfig, HomepageConfig } from '../types.ts';
 import type { Lang } from '../i18n.ts';
 
@@ -76,7 +78,7 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
 
   const refreshSettings = useCallback(async () => {
     try {
-      const res = await fetch('/api/settings/public');
+      const res = await apiRequest('/api/settings/public');
       if (!res.ok) return;
       const data = (await res.json()) as {
         branding?: BrandingConfig;
@@ -116,7 +118,7 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
         link.rel = 'icon';
         document.head.appendChild(link);
       }
-      link.href = branding.faviconUrl;
+      link.href = resolveAssetUrl(branding.faviconUrl);
     }
   }, [branding]);
 

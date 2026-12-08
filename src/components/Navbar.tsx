@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useBranding } from '../context/BrandingContext.tsx';
 import { t } from '../i18n.ts';
-import { navigateTo } from '../lib/router.ts';
+import { navigateTo, withBasePath } from '../lib/router.ts';
 import { BrandMark } from './BrandMark.tsx';
 
 interface NavbarProps {
@@ -39,7 +39,7 @@ export function Navbar({ currentPath }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand wordmark */}
         <a
-          href="/"
+          href={withBasePath('/')}
           onClick={(e) => {
             e.preventDefault();
             handleLink('/');
@@ -56,7 +56,7 @@ export function Navbar({ currentPath }: NavbarProps) {
             return (
               <a
                 key={item.path}
-                href={item.path}
+                href={withBasePath(item.path)}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLink(item.path);

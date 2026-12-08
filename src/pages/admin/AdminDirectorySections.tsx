@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ImageUploader } from '../../components/ImageUploader.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useBranding } from '../../context/BrandingContext.tsx';
+import { apiRequest } from '../../lib/apiClient.ts';
 import type { AdminOverviewData, Agent, CategoryItem, Customer, GeneralConfig, Inquiry, LocationItem } from '../../types.ts';
 
 export function AdminAgentsSection() {
@@ -163,7 +164,7 @@ export function AdminCategoriesSection() {
   const [description, setDescription] = useState('');
 
   const load = useCallback(async () => {
-    const res = await fetch('/api/catalog/meta');
+    const res = await apiRequest('/api/catalog/meta');
     if (res.ok) {
       const d = (await res.json()) as { categories: CategoryItem[] };
       setCategories(d.categories);
@@ -211,7 +212,7 @@ export function AdminLocationsSection() {
   const [districts, setDistricts] = useState('');
 
   const load = useCallback(async () => {
-    const res = await fetch('/api/catalog/meta');
+    const res = await apiRequest('/api/catalog/meta');
     if (res.ok) {
       const d = (await res.json()) as { locations: LocationItem[] };
       setLocations(d.locations);

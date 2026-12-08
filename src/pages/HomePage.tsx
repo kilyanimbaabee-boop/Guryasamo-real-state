@@ -5,6 +5,8 @@ import { EMPTY_FILTERS, PropertySearchBar, type PropertyFilters } from '../compo
 import { useAuth } from '../context/AuthContext.tsx';
 import { useBranding } from '../context/BrandingContext.tsx';
 import { t } from '../i18n.ts';
+import { apiRequest } from '../lib/apiClient.ts';
+import { resolveAssetUrl } from '../lib/assets.ts';
 import { navigateTo } from '../lib/router.ts';
 import type { Agent, CategoryItem, LocationItem, Property } from '../types.ts';
 
@@ -38,8 +40,8 @@ export function HomePage() {
     async function load() {
       try {
         const [propRes, metaRes] = await Promise.all([
-          fetch('/api/properties'),
-          fetch('/api/catalog/meta'),
+          apiRequest('/api/properties'),
+          apiRequest('/api/catalog/meta'),
         ]);
         if (!active) return;
         if (propRes.ok) {
@@ -116,7 +118,7 @@ export function HomePage() {
       <section className="relative min-h-[540px] lg:min-h-[600px] flex items-end bg-slate-900 overflow-hidden">
         {currentSlide.url ? (
           <img
-            src={currentSlide.url}
+            src={resolveAssetUrl(currentSlide.url)}
             alt={currentSlide.caption || homepage.headline}
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
@@ -343,7 +345,7 @@ export function HomePage() {
                   <div className="flex items-center gap-4">
                     {agent.photoUrl ? (
                       <img
-                        src={agent.photoUrl}
+                        src={resolveAssetUrl(agent.photoUrl)}
                         alt={agent.fullName}
                         referrerPolicy="no-referrer"
                         className="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0"

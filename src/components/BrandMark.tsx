@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useBranding } from '../context/BrandingContext.tsx';
+import { resolveAssetUrl } from '../lib/assets.ts';
 
 interface BrandMarkProps {
   inverted?: boolean;
@@ -17,7 +18,7 @@ export function BrandMark({ inverted = false, size = 'md' }: BrandMarkProps) {
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
       {branding.logoUrl && !imgError ? (
         <img
-          src={branding.logoUrl}
+          src={resolveAssetUrl(branding.logoUrl)}
           alt={branding.systemName}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}

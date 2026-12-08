@@ -1,5 +1,6 @@
 import { Building2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { resolveAssetUrl } from '../lib/assets.ts';
 
 interface PropertyGalleryProps {
   images: string[];
@@ -10,7 +11,7 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
 
-  const validImages = images.length > 0 ? images : [''];
+  const validImages = images.length > 0 ? images.map(resolveAssetUrl) : [''];
   const currentUrl = validImages[activeIndex] || '';
 
   const prev = () => setActiveIndex((i) => (i - 1 + validImages.length) % validImages.length);

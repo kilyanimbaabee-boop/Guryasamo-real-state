@@ -1,6 +1,6 @@
 import { useBranding } from '../context/BrandingContext.tsx';
 import { t } from '../i18n.ts';
-import { navigateTo } from '../lib/router.ts';
+import { navigateTo, withBasePath } from '../lib/router.ts';
 import { BrandMark } from './BrandMark.tsx';
 
 export function Footer() {
@@ -8,7 +8,7 @@ export function Footer() {
 
   const link = (path: string, label: string) => (
     <a
-      href={path}
+      href={withBasePath(path)}
       onClick={(e) => {
         e.preventDefault();
         navigateTo(path);

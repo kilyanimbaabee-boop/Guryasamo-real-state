@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiRequest } from '../lib/apiClient.ts';
 import type { User } from '../types.ts';
 
 interface AdminStatus {
@@ -35,7 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshAdminStatus = useCallback(async () => {
     try {
-      const res = await fetch('/api/auth/admin-status');
+      const res = await apiRequest('/api/auth/admin-status');
       if (res.ok) {
         const data = (await res.json()) as AdminStatus;
         setAdminStatus(data);
@@ -60,13 +61,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!(init.body instanceof FormData) && !headers.has('Content-Type') && init.body) {
         headers.set('Content-Type', 'application/json');
       }
-      return fetch(url, { ...init, headers });
+      return apiRequest(url, { ...init, headers });
     },
     [token]
   );
 
   const login = useCallback(async (username: string, password: string, expectedRole?: 'ADMIN' | 'USER') => {
-    const res = await fetch('/api/auth/login', {
+    const res = await apiRequest('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, expectedRole }),
@@ -81,7 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const bootstrapAdmin = useCallback(async (username: string, password: string, requirePasswordChange: boolean) => {
-    const res = await fetch('/api/auth/bootstrap-admin', {
+    const res = await apiRequest('/api/auth/bootstrap-admin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, requirePasswordChange }),
@@ -98,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const register = useCallback(
     async (payload: { username: string; password: string; fullName: string; email: string; phone: string }) => {
-      const res = await fetch('/api/auth/register', {
+      const res = await apiRequest('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

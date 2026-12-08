@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { ImageUploader } from '../../components/ImageUploader.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useBranding } from '../../context/BrandingContext.tsx';
+import { apiRequest } from '../../lib/apiClient.ts';
+import { resolveAssetUrl } from '../../lib/assets.ts';
 import type { Agent, CategoryItem, LocationItem, Property } from '../../types.ts';
 
 export function AdminPropertiesSection() {
@@ -41,7 +43,7 @@ export function AdminPropertiesSection() {
   const loadAll = useCallback(async () => {
     const [pRes, mRes] = await Promise.all([
       apiFetch(`/api/properties?status=${encodeURIComponent(statusFilter)}`),
-      fetch('/api/catalog/meta'),
+      apiRequest('/api/catalog/meta'),
     ]);
     if (pRes.ok) {
       const d = (await pRes.json()) as { properties: Property[] };
@@ -324,7 +326,7 @@ export function AdminPropertiesSection() {
               <div className="flex flex-wrap gap-2">
                 {images.map((url, idx) => (
                   <div key={`${url}-${idx}`} className="relative">
-                    <img src={url} alt="" className="w-20 h-16 object-cover rounded border border-slate-200" />
+                    <img src={resolveAssetUrl(url)} alt="" className="w-20 h-16 object-cover rounded border border-slate-200" />
                     <button
                       type="button"
                       onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}

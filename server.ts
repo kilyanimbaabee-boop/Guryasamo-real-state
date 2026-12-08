@@ -25,7 +25,7 @@ import type { AuthRequest } from './server/auth.ts';
 initializeDatabase();
 
 const app = express();
-const PORT = Number(process.env.PORT || 3000);
+const PORT = process.env.NODE_ENV === 'production' ? Number(process.env.PORT || 3000) : 3000;
 
 app.use(express.json({ limit: '2mb' }));
 
@@ -1258,6 +1258,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
+    app.use('/Guryasamo-real-state', express.static(distDir));
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));

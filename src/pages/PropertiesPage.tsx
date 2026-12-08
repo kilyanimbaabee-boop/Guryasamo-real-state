@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PropertyCard } from '../components/PropertyCard.tsx';
 import { EMPTY_FILTERS, PropertySearchBar, type PropertyFilters } from '../components/PropertySearchBar.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
+import { apiRequest } from '../lib/apiClient.ts';
 import { navigateTo } from '../lib/router.ts';
 import type { CategoryItem, LocationItem, Property } from '../types.ts';
 
@@ -52,7 +53,7 @@ export function PropertiesPage({ mode = 'all' }: PropertiesPageProps) {
         if (activeFilters.bathrooms) params.set('bathrooms', activeFilters.bathrooms);
         if (activeFilters.minSize) params.set('minSize', activeFilters.minSize);
 
-        const res = await fetch(`/api/properties?${params.toString()}`);
+        const res = await apiRequest(`/api/properties?${params.toString()}`);
         if (res.ok) {
           const data = (await res.json()) as { properties: Property[] };
           setProperties(data.properties);
@@ -78,7 +79,7 @@ export function PropertiesPage({ mode = 'all' }: PropertiesPageProps) {
   }, [mode, lockListingType, fetchProperties]);
 
   useEffect(() => {
-    fetch('/api/catalog/meta')
+    apiRequest('/api/catalog/meta')
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { categories: CategoryItem[]; locations: LocationItem[] } | null) => {
         if (d) {

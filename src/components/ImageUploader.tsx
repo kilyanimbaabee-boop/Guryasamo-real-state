@@ -1,6 +1,7 @@
 import { Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext.tsx';
+import { resolveAssetUrl } from '../lib/assets.ts';
 
 interface ImageUploaderProps {
   label: string;
@@ -87,7 +88,7 @@ export function ImageUploader({
 
         {value && (
           <img
-            src={value}
+            src={resolveAssetUrl(value)}
             alt={label}
             referrerPolicy="no-referrer"
             className="h-12 w-16 object-cover rounded border border-slate-200 bg-slate-50"
